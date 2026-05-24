@@ -19,9 +19,9 @@ type ChaosMode = 'failure' | 'empty' | 'slow' | 'normal';
 
 function pickChaos(): ChaosMode {
   const r = Math.random();
-  if (r < 0.12) return 'failure';
-  if (r < 0.22) return 'empty';
-  if (r < 0.37) return 'slow';
+  if (r < 0.05) return 'failure';
+  if (r < 0.13) return 'empty';
+  if (r < 0.28) return 'slow';
   return 'normal';
 }
 

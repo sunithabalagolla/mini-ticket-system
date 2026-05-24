@@ -207,14 +207,14 @@ export default function Sidebar({ user }: SidebarProps) {
           height: '100vh',
           overflow: 'auto',
         }}
-        className="hidden md:flex flex-col"
+        className="sb-desktop"
       >
         {sidebarContent}
       </aside>
 
       {/* ── Mobile header bar ── */}
       <header
-        className="md:hidden"
+        className="sb-mobile-header"
         style={{
           position: 'fixed',
           top: 0,
@@ -224,7 +224,6 @@ export default function Sidebar({ user }: SidebarProps) {
           height: 56,
           background: 'var(--bg-surface)',
           borderBottom: '1px solid var(--border)',
-          display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '0 1rem',

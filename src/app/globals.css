@@ -295,15 +295,37 @@ body {
 .nav-item:hover   { background: var(--bg-hover); color: var(--text); }
 .nav-item.active  { background: var(--bg-active); color: var(--brand); }
 
+/* ─── Sidebar responsive visibility ─────────────────────── */
+/* Explicit media-query classes — safer than Tailwind md: prefix in some configs */
+.sb-desktop        { display: none; flex-direction: column; }
+.sb-mobile-header  { display: flex; align-items: center; justify-content: space-between; }
+.sb-mobile-spacer  { display: block; height: 56px; flex-shrink: 0; }
+.main-content      { padding: 1.25rem; }
+@media (min-width: 768px) {
+  .sb-desktop        { display: flex; }
+  .sb-mobile-header  { display: none; }
+  .sb-mobile-spacer  { display: none; }
+  .main-content      { padding: 2rem; }
+}
+
 /* ─── Auth hero ─────────────────────────────────────────── */
 .auth-hero {
   position: relative;
   overflow: hidden;
   background: linear-gradient(145deg, #13103a 0%, #0e1048 30%, #090c38 60%, #07081a 100%);
-  display: flex;
+  display: none; /* hidden on mobile */
   flex-direction: column;
   justify-content: space-between;
   padding: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .auth-hero { display: flex; }
+}
+.auth-mobile-logo {
+  display: flex; /* shown on mobile */
+}
+@media (min-width: 1024px) {
+  .auth-mobile-logo { display: none; }
 }
 
 .auth-hero-grid {

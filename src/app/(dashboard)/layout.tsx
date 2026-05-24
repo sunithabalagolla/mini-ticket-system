@@ -22,8 +22,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
       {/* Main scroll area */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         {/* Spacer for mobile header */}
-        <div className="md:hidden" style={{ height: 56, flexShrink: 0 }} />
-        <main style={{ flex: 1, overflowY: 'auto', padding: '2rem 1.5rem' }} className="md:p-8">
+        <div className="sb-mobile-spacer" />
+        <main style={{ flex: 1, overflowY: 'auto', padding: '2rem' }} className="main-content">
           {children}
         </main>
       </div>
